@@ -1,0 +1,236 @@
+[
+  {
+    "id": "forma",
+    "name": "Forma",
+    "repo": "0nivip/Forma",
+    "asset": "Forma-Setup.exe",
+    "version": "0.1.0",
+    "sha256": "d2aeb7d256b297e36bd04f2c6dc6d3d0175985b1da9c390c602a8efa039a32f1",
+    "size_mb": 35,
+    "released": "2026-12-01",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "category": "UtilitiesApplication",
+    "icon": "apps/forma/icon.png",
+    "og_image": "apps/forma/og.png",
+    "hero": "apps/forma/orbit.png",
+    "demo": "apps/forma/demo.gif",
+    "screenshots": [
+      {
+        "src": "apps/forma/home.png",
+        "alt": {
+          "en": "Forma's main window with an empty file list",
+          "ru": "Главное окно Forma с пустым списком файлов"
+        }
+      },
+      {
+        "src": "apps/forma/settings.png",
+        "alt": {
+          "en": "Settings of Forma: language, files, work",
+          "ru": "Настройки Forma: язык, файлы, работа"
+        }
+      }
+    ],
+    "text": {
+      "en": {
+        "tagline": "Convert files on your own computer. Fast, private, free.",
+        "summary": "Select files in Explorer, tap Ctrl, pick a format. Images, PDF, documents, tables, archives, video and audio, without uploading anything.",
+        "hero_alt": "Orbit, Forma's radial menu, with the formats a picture can become",
+        "features": [
+          [
+            "One key",
+            "A radial menu opens at the mouse pointer in Explorer and shows only the formats your files can really become. It also works while you drag files."
+          ],
+          [
+            "Private",
+            "Nothing is uploaded. No account, no statistics, no ads. Forma goes online only when you install an engine or open a link."
+          ],
+          [
+            "Careful",
+            "Existing files are never overwritten, originals are kept, and Forma warns you when something would be lost."
+          ],
+          [
+            "Safe",
+            "Office files are opened by LibreOffice in a sandbox without network and without access to your files."
+          ],
+          [
+            "Light",
+            "It waits in the background without using the processor."
+          ],
+          [
+            "Yours",
+            "Arrange the menu, save presets, choose colours. 9 languages."
+          ]
+        ],
+        "formats": [
+          [
+            "Images",
+            "PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, JPEG 2000, TGA, QOI, DDS, PCX, PPM, ICNS, SGI; read PSD, CUR",
+            "included"
+          ],
+          [
+            "PDF",
+            "to images and text, from images and documents, join files, choose pages",
+            "included"
+          ],
+          [
+            "Documents",
+            "TXT, Markdown, HTML, PDF; read DOCX, ODT, EPUB, FB2",
+            "included"
+          ],
+          [
+            "Tables",
+            "XLSX, CSV, JSON; write HTML, Markdown",
+            "included"
+          ],
+          [
+            "Archives",
+            "ZIP, TAR, TGZ",
+            "included"
+          ],
+          [
+            "Video",
+            "MP4, MKV, WebM, MOV, AVI, M4V, WMV, FLV, MPEG, TS, 3GP; to GIF or sound only",
+            "FFmpeg, one click"
+          ],
+          [
+            "Audio",
+            "MP3, WAV, FLAC, AAC, M4A, OGG, Opus, WMA, AIFF, AC-3, MKA; read AMR",
+            "FFmpeg, one click"
+          ],
+          [
+            "Office",
+            "DOCX, DOC, ODT, RTF, XLSX, XLS, ODS, PPTX, PPT, ODP and PDF with the original layout",
+            "LibreOffice, if installed"
+          ]
+        ],
+        "faq": [
+          [
+            "Why does Windows say “Windows protected your PC”?",
+            "Forma is not code-signed yet, and Windows warns about every new program without a signature and without a reputation. Check the file as described below, then choose More info → Run anyway."
+          ],
+          [
+            "How do I check that the file is the real one?",
+            "Open PowerShell and run <code>Get-FileHash \"$env:USERPROFILE\\Downloads\\Forma-Setup.exe\"</code>. The result must be the SHA-256 shown on this page and on the release page on GitHub."
+          ],
+          [
+            "Does it need administrator rights?",
+            "No. Forma installs for your user only, and can be removed in Settings → Apps."
+          ],
+          [
+            "Is it really free?",
+            "Yes, for personal and other noncommercial use, under the PolyForm Noncommercial License. Using it in a business needs the author's permission."
+          ],
+          [
+            "Why do video and audio need FFmpeg?",
+            "FFmpeg is the engine that understands video and audio. Forma does not bundle it, but installs a checked copy with one click on its Engines page."
+          ],
+          [
+            "Does it work on Mac or Linux?",
+            "Not yet. Forma is made for Windows 10 and 11."
+          ]
+        ],
+        "os": "Windows 10 (1809) or newer, 64-bit"
+      },
+      "ru": {
+        "tagline": "Конвертируйте файлы прямо на своём компьютере. Быстро, приватно, бесплатно.",
+        "summary": "Выделите файлы в Проводнике, нажмите Ctrl, выберите формат. Картинки, PDF, документы, таблицы, архивы, видео и звук, ничего не загружая в интернет.",
+        "hero_alt": "Орбита, круговое меню Forma, с форматами, в которые можно превратить картинку",
+        "features": [
+          [
+            "Одна клавиша",
+            "Круговое меню открывается у курсора в Проводнике и показывает только те форматы, в которые ваши файлы действительно можно превратить. Работает и при перетаскивании."
+          ],
+          [
+            "Приватно",
+            "Ничего не загружается в интернет. Ни аккаунта, ни статистики, ни рекламы. Forma выходит в сеть, только если вы ставите движок или открываете ссылку."
+          ],
+          [
+            "Бережно",
+            "Существующие файлы не перезаписываются, исходные остаются, о потерях Forma предупреждает."
+          ],
+          [
+            "Безопасно",
+            "Офисные файлы LibreOffice открывает в песочнице: без сети и без доступа к вашим файлам."
+          ],
+          [
+            "Легко",
+            "Ждёт в фоне и не нагружает процессор."
+          ],
+          [
+            "Под вас",
+            "Своя раскладка меню, пресеты, цвета. 9 языков."
+          ]
+        ],
+        "formats": [
+          [
+            "Картинки",
+            "PNG, JPEG, WebP, AVIF, GIF, BMP, TIFF, ICO, JPEG 2000, TGA, QOI, DDS, PCX, PPM, ICNS, SGI; чтение PSD, CUR",
+            "встроен"
+          ],
+          [
+            "PDF",
+            "в картинки и текст, из картинок и документов, склейка, выбор страниц",
+            "встроен"
+          ],
+          [
+            "Документы",
+            "TXT, Markdown, HTML, PDF; чтение DOCX, ODT, EPUB, FB2",
+            "встроен"
+          ],
+          [
+            "Таблицы",
+            "XLSX, CSV, JSON; запись HTML, Markdown",
+            "встроен"
+          ],
+          [
+            "Архивы",
+            "ZIP, TAR, TGZ",
+            "встроен"
+          ],
+          [
+            "Видео",
+            "MP4, MKV, WebM, MOV, AVI, M4V, WMV, FLV, MPEG, TS, 3GP; в GIF или только звук",
+            "FFmpeg, одна кнопка"
+          ],
+          [
+            "Звук",
+            "MP3, WAV, FLAC, AAC, M4A, OGG, Opus, WMA, AIFF, AC-3, MKA; чтение AMR",
+            "FFmpeg, одна кнопка"
+          ],
+          [
+            "Офис",
+            "DOCX, DOC, ODT, RTF, XLSX, XLS, ODS, PPTX, PPT, ODP и PDF с исходным оформлением",
+            "LibreOffice, если установлен"
+          ]
+        ],
+        "faq": [
+          [
+            "Почему Windows пишет «Система Windows защитила ваш компьютер»?",
+            "У Forma пока нет цифровой подписи, а Windows предупреждает о каждой новой программе без подписи и без репутации. Проверьте файл, как описано ниже, затем нажмите «Подробнее» → «Выполнить в любом случае»."
+          ],
+          [
+            "Как проверить, что файл настоящий?",
+            "Откройте PowerShell и выполните <code>Get-FileHash \"$env:USERPROFILE\\Downloads\\Forma-Setup.exe\"</code>. Результат должен совпасть с SHA-256 на этой странице и на странице выпуска в GitHub."
+          ],
+          [
+            "Нужны ли права администратора?",
+            "Нет. Forma ставится только для вашего пользователя и удаляется в «Параметры» → «Приложения»."
+          ],
+          [
+            "Это правда бесплатно?",
+            "Да, для личного и другого некоммерческого использования по лицензии PolyForm Noncommercial. Для работы в бизнесе нужно разрешение автора."
+          ],
+          [
+            "Зачем видео и звуку FFmpeg?",
+            "FFmpeg — движок, который понимает видео и звук. Forma не встраивает его, но ставит проверенную копию одной кнопкой на странице «Движки»."
+          ],
+          [
+            "Работает ли на Mac или Linux?",
+            "Пока нет. Forma сделана для Windows 10 и 11."
+          ]
+        ],
+        "os": "Windows 10 (1809) или новее, 64 бита"
+      }
+    }
+  }
+]
