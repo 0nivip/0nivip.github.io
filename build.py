@@ -56,8 +56,25 @@ def latest_release(app: dict) -> None:
     print(f"{app['id']}: version {app['version']} from GitHub")
 
 
+def accent_style(app: dict) -> str:
+    """CSS variables with the colours of an app (see style.css)."""
+    color = app["accent"]
+    return (
+        f"--app: {color['color']}; --app-dark: {color.get('dark', color['color'])}; "
+        f"--app-text-dark: {color.get('text_dark', color['color'])}; "
+        f"--app-text-light: {color.get('text_light', color['color'])}"
+    )
+
+
+def chips(app: dict, lang: str) -> str:
+    platforms = "".join(f'<li class="platform">{e(p)}</li>' for p in app["platforms"])
+    words = SITE["tags"]
+    tags = "".join(f"<li>{e(words.get(t, {}).get(lang, t))}</li>" for t in app["tags"])
+    return f'<ul class="chips">{platforms}{tags}</ul>'
+
+
 def page(lang: str, path: str, title: str, description: str, body: str, image: str,
-         extra_head: str = "") -> str:
+         extra_head: str = "", app: dict | None = None) -> str:
     t = SITE["text"][lang]
     alternates = "".join(
         f'<link rel="alternate" hreflang="{code}" href="{BASE}{prefix(code)}{path}">'
@@ -92,14 +109,14 @@ def page(lang: str, path: str, title: str, description: str, body: str, image: s
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{BASE}/{image}">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0b0b0d">
-<link rel="icon" href="/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="{app['accent']['color'] if app else '#0c0d10'}">
+<link rel="icon" href="/{app['icon'] if app else 'favicon-32.png'}" sizes="any">
+<link rel="apple-touch-icon" href="/{app['icon'] if app else 'apple-touch-icon.png'}">
 <link rel="stylesheet" href="/style.css">
 <script src="/theme.js"></script>
 {extra_head}
 </head>
-<body>
+<body{f' class="app" style="{accent_style(app)}"' if app else ""}>
 <header class="top">
   <a class="brand" href="{prefix(lang)}">0nivip</a>
   <nav>{switch}
@@ -121,9 +138,10 @@ def page(lang: str, path: str, title: str, description: str, body: str, image: s
 def home(lang: str) -> str:
     t = SITE["text"][lang]
     cards = "".join(
-        f"""<a class="card" href="{prefix(lang)}{app['id']}/">
+        f"""<a class="card" href="{prefix(lang)}{app['id']}/" style="{accent_style(app)}">
   <img src="/{app['icon']}" width="72" height="72" alt="">
-  <span><strong>{e(app['name'])}</strong><span>{e(app['text'][lang]['tagline'])}</span>
+  <span class="card-body"><strong>{e(app['name'])}</strong>{chips(app, lang)}
+  <span class="card-text">{e(app['text'][lang]['tagline'])}</span>
   <span class="more">{e(t['open'])} →</span></span>
 </a>"""
         for app in APPS
@@ -137,17 +155,17 @@ def home(lang: str) -> str:
   <div class="cards">{cards}</div>
 </section>"""
     data = {"@context": "https://schema.org", "@type": "WebSite", "name": t["title"],
-            "url": f"{BASE}{prefix(lang)}", "inLanguage": lang,
+            "description": t["description"], "url": f"{BASE}{prefix(lang)}", "inLanguage": lang,
             "author": {"@type": "Person", "name": SITE["author"], "url": SITE["github"]}}
     script = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
-    return page(lang, "", t["title"], t["description"], body, APPS[0]["og_image"], script)
+    return page(lang, "", t["title"], t["description"], body, SITE["og_image"], script)
 
 
 def app_page(lang: str, app: dict) -> str:
     t, a = SITE["text"][lang], app["text"][lang]
     name, repo = app["name"], f"https://github.com/{app['repo']}"
     download = f"{repo}/releases/latest/download/{app['asset']}"
-    fmt = {"name": name, "version": app["version"], "size": app["size_mb"], "os": a["os"],
+    fmt = {"platform": " / ".join(app["platforms"]), "name": name, "version": app["version"], "size": app["size_mb"], "os": a["os"],
            "asset": app["asset"], "license": app["license"]}
     if video := app.get("video"):
         # Muted, so browsers allow autoplay; the poster shows before it starts and when
@@ -172,17 +190,20 @@ def app_page(lang: str, app: dict) -> str:
     # The answers are written by us in data/apps.json and may contain <code>.
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{ans}</p></details>" for q, ans in a["faq"])
     support = "".join(f'<a class="button" href="{u}">{e(n)}</a>' for n, u in SITE["support"])
-    body = f"""<section class="app-hero{' with-video' if app.get('video') else ''}">
-  <div>
+    body = f"""<section class="app-hero">
+  <div class="hero-head">
     <img src="/{app['icon']}" width="64" height="64" alt="">
     <h1>{e(name)}</h1>
     <p class="tagline">{e(a['tagline'])}</p>
     <p>{e(a['summary'])}</p>
-    <a class="download" href="{download}">{e(t['download'])}</a>
+    {chips(app, lang)}
+  </div>
+  <div class="hero-visual">{visual}</div>
+  <div class="hero-actions">
+    <a class="download" href="{download}">{e(t['download'].format(**fmt))}</a>
     <p class="small">{e(t['version'].format(**fmt))}</p>
     <p class="small"><a href="{repo}">{e(t['github'])}</a> · <a href="{repo}/releases">{e(t['all_releases'])}</a></p>
   </div>
-  {visual}
 </section>
 <section><h2>{e(t['features'].format(**fmt))}</h2><ul class="features">{features}</ul></section>
 <section><h2>{e(t['formats'])}</h2>
@@ -200,7 +221,7 @@ def app_page(lang: str, app: dict) -> str:
     data = {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": name,
         "description": a["summary"], "url": f"{BASE}{prefix(lang)}{app['id']}/",
-        "applicationCategory": app["category"], "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": app["category"], "operatingSystem": ", ".join(app["platforms"]),
         "softwareVersion": app["version"], "datePublished": app["released"],
         "downloadUrl": download, "installUrl": download, "fileSize": f"{app['size_mb']} MB",
         "image": f"{BASE}/{app['icon']}",
@@ -215,13 +236,13 @@ def app_page(lang: str, app: dict) -> str:
     }
     script = f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
     title = f"{name} — {a['tagline']}"
-    return page(lang, f"{app['id']}/", title, a["summary"], body, app["og_image"], script)
+    return page(lang, f"{app['id']}/", title, a["summary"], body, app["og_image"], script, app)
 
 
 def not_found() -> str:
     t = SITE["text"]["en"]
     body = f'<section class="intro"><h1>{e(t["not_found"])}</h1><p>{e(t["not_found_text"])} <a href="/">{e(t["home"])}</a></p></section>'
-    text = page("en", "404.html", t["not_found"], t["not_found_text"], body, APPS[0]["og_image"],
+    text = page("en", "404.html", t["not_found"], t["not_found_text"], body, SITE["og_image"],
                 '<meta name="robots" content="noindex">')
     # GitHub Pages has one 404 page: its language links lead to the start pages.
     return text.replace(f'{prefix("ru")}404.html"', f'{prefix("ru")}"').replace('/404.html"', '/"')

@@ -2,6 +2,21 @@
   {
     "id": "forma",
     "name": "Forma",
+    "accent": {
+      "color": "#e11d2e",
+      "dark": "#8f101c",
+      "text_dark": "#ff4555",
+      "text_light": "#c41526"
+    },
+    "platforms": [
+      "Windows"
+    ],
+    "tags": [
+      "offline",
+      "free-personal",
+      "no-account",
+      "source-available"
+    ],
     "repo": "0nivip/Forma",
     "asset": "Forma-Setup.exe",
     "version": "0.1.0",

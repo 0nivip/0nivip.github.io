@@ -3,20 +3,29 @@
   "author": "0nivip",
   "github": "https://github.com/0nivip",
   "support": [
-    ["GitHub Sponsors", "https://github.com/sponsors/0nivip"],
-    ["Ko-fi", "https://ko-fi.com/0nivip"],
-    ["Patreon", "https://www.patreon.com/cw/0nivip"]
+    [
+      "GitHub Sponsors",
+      "https://github.com/sponsors/0nivip"
+    ],
+    [
+      "Ko-fi",
+      "https://ko-fi.com/0nivip"
+    ],
+    [
+      "Patreon",
+      "https://www.patreon.com/cw/0nivip"
+    ]
   ],
   "text": {
     "en": {
       "lang_name": "English",
-      "title": "0nivip — private tools for Windows",
-      "description": "Free tools for Windows that work on your own computer: no uploads, no accounts, no tracking.",
-      "hero": "Tools that stay on your computer",
-      "about": "I make small, careful programs for Windows. They work offline, upload nothing and track nobody. Each one is useful on its own, and they are made to work together.",
+      "title": "Apps by 0nivip",
+      "description": "Apps by 0nivip: what each one does, where it runs and how to get it.",
+      "hero": "Apps by 0nivip",
+      "about": "Hi, I'm 0nivip. I build the tools I was missing, together with Claude Code. Each one solves its own problem — details are on its page.",
       "apps": "Apps",
       "open": "Learn more",
-      "download": "Download for Windows",
+      "download": "Download for {platform}",
       "version": "Version {version} · {size} MB · {os}",
       "github": "Source code on GitHub",
       "all_releases": "All versions",
@@ -41,13 +50,13 @@
     },
     "ru": {
       "lang_name": "Русский",
-      "title": "0nivip — приватные программы для Windows",
-      "description": "Бесплатные программы для Windows, которые работают на вашем компьютере: без загрузки в интернет, без аккаунтов и слежки.",
-      "hero": "Программы, которые остаются на вашем компьютере",
-      "about": "Я делаю небольшие аккуратные программы для Windows. Они работают без интернета, ничего не загружают и ни за кем не следят. Каждая полезна сама по себе, а вместе они дополняют друг друга.",
+      "title": "Приложения от 0nivip",
+      "description": "Приложения от 0nivip: что делает каждое, где работает и как его получить.",
+      "hero": "Приложения от 0nivip",
+      "about": "Привет, я 0nivip. Делаю программы, которых мне самому не хватало, вместе с Claude Code. Каждая решает свою задачу. Подробности — на странице приложения.",
       "apps": "Программы",
       "open": "Подробнее",
-      "download": "Скачать для Windows",
+      "download": "Скачать для {platform}",
       "version": "Версия {version} · {size} МБ · {os}",
       "github": "Исходный код на GitHub",
       "all_releases": "Все версии",
@@ -69,6 +78,45 @@
       "not_found": "Страница не найдена",
       "not_found_text": "Такой страницы нет.",
       "home": "Главная"
+    }
+  },
+  "og_image": "og.png",
+  "tags": {
+    "offline": {
+      "en": "Offline",
+      "ru": "Без интернета"
+    },
+    "online": {
+      "en": "Online",
+      "ru": "Онлайн"
+    },
+    "free": {
+      "en": "Free",
+      "ru": "Бесплатно"
+    },
+    "free-personal": {
+      "en": "Free for personal use",
+      "ru": "Бесплатно для личного использования"
+    },
+    "paid": {
+      "en": "Paid",
+      "ru": "Платно"
+    },
+    "open-source": {
+      "en": "Open source",
+      "ru": "Открытый код"
+    },
+    "source-available": {
+      "en": "Source available",
+      "ru": "Код открыт"
+    },
+    "no-account": {
+      "en": "No account",
+      "ru": "Без аккаунта"
+    },
+    "privacy": {
+      "en": "Private",
+      "ru": "Приватно"
     }
   }
 }
