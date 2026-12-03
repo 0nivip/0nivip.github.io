@@ -46,7 +46,11 @@
       "license": "{name} is licensed under {license}.",
       "not_found": "Page not found",
       "not_found_text": "This page does not exist.",
-      "home": "Home"
+      "home": "Home",
+      "privacy_policy": "Privacy policy",
+      "updated": "Last updated: {date}",
+      "privacy_title": "{name} privacy policy",
+      "back": "← {name}"
     },
     "ru": {
       "lang_name": "Русский",
@@ -77,7 +81,11 @@
       "license": "{name} распространяется по лицензии {license}.",
       "not_found": "Страница не найдена",
       "not_found_text": "Такой страницы нет.",
-      "home": "Главная"
+      "home": "Главная",
+      "privacy_policy": "Политика конфиденциальности",
+      "updated": "Обновлено: {date}",
+      "privacy_title": "Политика конфиденциальности {name}",
+      "back": "← {name}"
     }
   },
   "og_image": "og.png",

@@ -56,6 +56,13 @@ section { margin-bottom: 1rem; }
 /* start page */
 .intro { padding: 48px 0 8px; max-width: 760px; }
 .intro p { color: var(--muted); font-size: 1.15rem; }
+/* a privacy policy: plain reading text */
+.policy h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+.policy h2 { font-size: 1.2rem; margin: 1.6em 0 0.4em; }
+.policy p { color: var(--text); font-size: 1rem; }
+.policy p.small { color: var(--muted); font-size: 0.92rem; }
+.policy a { color: var(--app-text-dark, var(--text)); }
+:root[data-theme="light"] .policy a { color: var(--app-text-light, var(--text)); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }
 .card { display: flex; gap: 18px; padding: 22px; background: var(--surface); border: 1px solid var(--border);
   border-top: 3px solid var(--app, var(--border)); border-radius: 18px; color: var(--text); text-decoration: none;

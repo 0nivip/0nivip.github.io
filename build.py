@@ -127,12 +127,40 @@ def page(lang: str, path: str, title: str, description: str, body: str, image: s
 {body}
 </main>
 <footer>
-  <p>{e(t['privacy'])}</p>
+  <p>{e(t['privacy'])}{privacy_link(lang, app)}</p>
   <p><a href="{SITE['github']}">GitHub</a> · {" · ".join(f'<a href="{u}">{e(n)}</a>' for n, u in SITE['support'])}</p>
 </footer>
 </body>
 </html>
 """
+
+
+def privacy_link(lang: str, app: dict | None) -> str:
+    if not app or "privacy" not in app["text"][lang]:
+        return ""
+    words = SITE["text"][lang]["privacy_policy"]
+    return f' <a href="{prefix(lang)}{app["id"]}/privacy/">{e(app["name"])}: {e(words)}</a>'
+
+
+def privacy_page(lang: str, app: dict) -> str:
+    """The privacy policy of an app: the Microsoft Store and others need its own address."""
+    t, policy = SITE["text"][lang], app["text"][lang]["privacy"]
+    name = app["name"]
+    # The paragraphs are written by us in data/apps.json and may contain links.
+    sections = "".join(
+        f"<h2>{e(heading)}</h2>" + "".join(f"<p>{paragraph}</p>" for paragraph in paragraphs)
+        for heading, paragraphs in policy["sections"]
+    )
+    body = f"""<section class="intro policy">
+  <p class="small"><a href="{prefix(lang)}{app['id']}/">{e(t['back'].format(name=name))}</a></p>
+  <h1>{e(t['privacy_title'].format(name=name))}</h1>
+  <p class="small">{e(t['updated'].format(date=policy['updated']))}</p>
+  <p>{e(policy['intro'])}</p>
+  {sections}
+</section>"""
+    title = t["privacy_title"].format(name=name)
+    return page(lang, f"{app['id']}/privacy/", title, policy["intro"], body, app["og_image"],
+                app=app)
 
 
 def home(lang: str) -> str:
@@ -268,6 +296,9 @@ def main() -> None:
         for app in APPS:
             write(f"{prefix(lang)[1:]}{app['id']}/index.html", app_page(lang, app))
             urls.append(f"{BASE}{prefix(lang)}{app['id']}/")
+            if "privacy" in app["text"][lang]:
+                write(f"{prefix(lang)[1:]}{app['id']}/privacy/index.html", privacy_page(lang, app))
+                urls.append(f"{BASE}{prefix(lang)}{app['id']}/privacy/")
     write("404.html", not_found())
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")

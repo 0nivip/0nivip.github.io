@@ -144,7 +144,53 @@
           ]
         ],
         "os": "Windows 10 (1809) or newer, 64-bit",
-        "video_alt": "Selecting a picture in Explorer, tapping Ctrl and choosing JPEG in Forma's radial menu"
+        "video_alt": "Selecting a picture in Explorer, tapping Ctrl and choosing JPEG in Forma's radial menu",
+        "privacy": {
+          "updated": "2026-12-03",
+          "intro": "Forma converts files on your computer. It is made so that your files and information stay with you.",
+          "sections": [
+            [
+              "What Forma does not do",
+              [
+                "It does not upload, send or share your files.",
+                "It has no account, no ads, no analytics and no crash reports.",
+                "It does not collect personal information."
+              ]
+            ],
+            [
+              "The key that opens Orbit",
+              [
+                "Forma reacts only to the key you choose for Orbit (Ctrl unless you change it), and only while File Explorer or the desktop is in front. It does not record, store or send anything you type. You can choose another key or turn it off at any time under Shortcuts."
+              ]
+            ],
+            [
+              "What stays on your computer",
+              [
+                "Your settings, presets, a log of errors and the FFmpeg engine, if you install it, are stored in your user folder on this computer. When you uninstall Forma, you can remove them too; the Microsoft Store version removes them automatically."
+              ]
+            ],
+            [
+              "Network",
+              [
+                "Forma connects to the internet only when you click <em>Install</em> for the FFmpeg engine. It then downloads one fixed file from GitHub (github.com) over HTTPS and checks its size and SHA-256 before use. GitHub may log this download like any web request (IP address, time); see the <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub Privacy Statement</a>.",
+                "Links you click in Forma (GitHub, Ko-fi, Patreon, LibreOffice) open in your browser and are covered by the policies of those sites.",
+                "If you installed Forma from the Microsoft Store, Microsoft delivers the program and its updates under the <a href=\"https://privacy.microsoft.com/privacystatement\">Microsoft Privacy Statement</a>. Forma itself receives no information about you from the Store."
+              ]
+            ],
+            [
+              "Changes",
+              [
+                "If this ever changes, this page will be updated before the new version is released."
+              ]
+            ],
+            [
+              "Contact",
+              [
+                "Questions: <a href=\"https://github.com/0nivip/Forma/issues\">github.com/0nivip/Forma/issues</a>"
+              ]
+            ]
+          ]
+        }
       },
       "ru": {
         "tagline": "Конвертируйте файлы прямо на своём компьютере. Быстро, приватно, бесплатно.",
@@ -245,7 +291,53 @@
           ]
         ],
         "os": "Windows 10 (1809) или новее, 64 бита",
-        "video_alt": "Выделение картинки в Проводнике, нажатие Ctrl и выбор JPEG в круговом меню Forma"
+        "video_alt": "Выделение картинки в Проводнике, нажатие Ctrl и выбор JPEG в круговом меню Forma",
+        "privacy": {
+          "updated": "2026-12-03",
+          "intro": "Forma конвертирует файлы на вашем компьютере. Она сделана так, чтобы ваши файлы и данные оставались у вас.",
+          "sections": [
+            [
+              "Чего Forma не делает",
+              [
+                "Не загружает, не отправляет и не передаёт ваши файлы.",
+                "Не требует аккаунта, не показывает рекламу, не собирает статистику и отчёты о сбоях.",
+                "Не собирает персональные данные."
+              ]
+            ],
+            [
+              "Клавиша, которая открывает Орбиту",
+              [
+                "Forma реагирует только на клавишу, выбранную для Орбиты (Ctrl, если вы её не меняли), и только когда впереди Проводник или рабочий стол. Она не записывает, не хранит и не отправляет то, что вы печатаете. Выбрать другую клавишу или выключить её можно в любой момент в разделе «Клавиши»."
+              ]
+            ],
+            [
+              "Что хранится на компьютере",
+              [
+                "Настройки, пресеты, журнал ошибок и движок FFmpeg, если вы его установили, хранятся в вашей папке пользователя на этом компьютере. При удалении Forma их можно удалить тоже; версия из Microsoft Store удаляет их автоматически."
+              ]
+            ],
+            [
+              "Сеть",
+              [
+                "Forma выходит в интернет, только когда вы нажимаете <em>Установить</em> для движка FFmpeg. Тогда она скачивает один заранее известный файл с GitHub (github.com) по HTTPS и перед использованием проверяет его размер и SHA-256. GitHub может записать это скачивание, как любой веб-запрос (IP-адрес, время); см. <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">заявление GitHub о конфиденциальности</a>.",
+                "Ссылки, которые вы открываете из Forma (GitHub, Ko-fi, Patreon, LibreOffice), открываются в браузере, и на них действуют правила этих сайтов.",
+                "Если вы установили Forma из Microsoft Store, программу и её обновления доставляет Microsoft по своему <a href=\"https://privacy.microsoft.com/privacystatement\">заявлению о конфиденциальности</a>. Сама Forma никаких сведений о вас из Store не получает."
+              ]
+            ],
+            [
+              "Изменения",
+              [
+                "Если что-то изменится, эта страница будет обновлена до выхода новой версии."
+              ]
+            ],
+            [
+              "Связь",
+              [
+                "Вопросы: <a href=\"https://github.com/0nivip/Forma/issues\">github.com/0nivip/Forma/issues</a>"
+              ]
+            ]
+          ]
+        }
       }
     },
     "video": {
