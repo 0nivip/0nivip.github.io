@@ -13,7 +13,6 @@
     "icon": "apps/forma/icon.png",
     "og_image": "apps/forma/og.png",
     "hero": "apps/forma/orbit.png",
-    "demo": "apps/forma/demo.gif",
     "screenshots": [
       {
         "src": "apps/forma/home.png",
@@ -129,7 +128,8 @@
             "Not yet. Forma is made for Windows 10 and 11."
           ]
         ],
-        "os": "Windows 10 (1809) or newer, 64-bit"
+        "os": "Windows 10 (1809) or newer, 64-bit",
+        "video_alt": "Selecting a picture in Explorer, tapping Ctrl and choosing JPEG in Forma's radial menu"
       },
       "ru": {
         "tagline": "Конвертируйте файлы прямо на своём компьютере. Быстро, приватно, бесплатно.",
@@ -229,8 +229,16 @@
             "Пока нет. Forma сделана для Windows 10 и 11."
           ]
         ],
-        "os": "Windows 10 (1809) или новее, 64 бита"
+        "os": "Windows 10 (1809) или новее, 64 бита",
+        "video_alt": "Выделение картинки в Проводнике, нажатие Ctrl и выбор JPEG в круговом меню Forma"
       }
+    },
+    "video": {
+      "webm": "apps/forma/demo.webm",
+      "mp4": "apps/forma/demo.mp4",
+      "poster": "apps/forma/demo-poster.png",
+      "width": 720,
+      "height": 320
     }
   }
 ]

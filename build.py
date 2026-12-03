@@ -149,8 +149,17 @@ def app_page(lang: str, app: dict) -> str:
     download = f"{repo}/releases/latest/download/{app['asset']}"
     fmt = {"name": name, "version": app["version"], "size": app["size_mb"], "os": a["os"],
            "asset": app["asset"], "license": app["license"]}
-    demo = ROOT / "static" / app["demo"] if app.get("demo") else None
-    picture = app["demo"] if demo and demo.exists() else app["hero"]
+    if video := app.get("video"):
+        # Muted, so browsers allow autoplay; the poster shows before it starts and when
+        # the visitor prefers less motion (theme.js stops it then).
+        visual = f"""<video class="hero-video" autoplay loop muted playsinline preload="auto"
+    width="{video['width']}" height="{video['height']}" poster="/{video['poster']}"
+    aria-label="{e(a['video_alt'])}">
+    <source src="/{video['webm']}" type="video/webm">
+    <source src="/{video['mp4']}" type="video/mp4">
+  </video>"""
+    else:
+        visual = f'<img class="hero-picture" src="/{app["hero"]}" alt="{e(a["hero_alt"])}" width="460" height="460">'
     features = "".join(f"<li><strong>{e(h)}</strong><span>{e(d)}</span></li>" for h, d in a["features"])
     formats = "".join(
         f"<tr><th scope=\"row\">{e(k)}</th><td>{e(f)}</td><td>{e(g)}</td></tr>"
@@ -163,7 +172,7 @@ def app_page(lang: str, app: dict) -> str:
     # The answers are written by us in data/apps.json and may contain <code>.
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{ans}</p></details>" for q, ans in a["faq"])
     support = "".join(f'<a class="button" href="{u}">{e(n)}</a>' for n, u in SITE["support"])
-    body = f"""<section class="app-hero">
+    body = f"""<section class="app-hero{' with-video' if app.get('video') else ''}">
   <div>
     <img src="/{app['icon']}" width="64" height="64" alt="">
     <h1>{e(name)}</h1>
@@ -173,7 +182,7 @@ def app_page(lang: str, app: dict) -> str:
     <p class="small">{e(t['version'].format(**fmt))}</p>
     <p class="small"><a href="{repo}">{e(t['github'])}</a> · <a href="{repo}/releases">{e(t['all_releases'])}</a></p>
   </div>
-  <img class="hero-picture" src="/{picture}" alt="{e(a['hero_alt'])}" width="460" height="460">
+  {visual}
 </section>
 <section><h2>{e(t['features'].format(**fmt))}</h2><ul class="features">{features}</ul></section>
 <section><h2>{e(t['formats'])}</h2>
@@ -195,6 +204,10 @@ def app_page(lang: str, app: dict) -> str:
         "softwareVersion": app["version"], "datePublished": app["released"],
         "downloadUrl": download, "installUrl": download, "fileSize": f"{app['size_mb']} MB",
         "image": f"{BASE}/{app['icon']}",
+        **({"video": {"@type": "VideoObject", "name": f"{name} demo", "description": a["video_alt"],
+                      "thumbnailUrl": f"{BASE}/{app['video']['poster']}",
+                      "contentUrl": f"{BASE}/{app['video']['mp4']}",
+                      "uploadDate": app["released"]}} if app.get("video") else {}),
         "screenshot": [f"{BASE}/{s['src']}" for s in app["screenshots"]],
         "license": f"{repo}/blob/main/LICENSE.md", "inLanguage": lang,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
