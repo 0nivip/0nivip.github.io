@@ -135,6 +135,23 @@ def page(lang: str, path: str, title: str, description: str, body: str, image: s
 """
 
 
+def store_badge(app: dict, lang: str) -> str:
+    """The official badge of the Microsoft Store, unchanged and served from this site (no
+    request to another server). The white one on dark pages, the black one on light pages."""
+    store = app.get("store")
+    if not store:
+        return ""
+    code = "en-us" if lang == "en" else lang
+    alt = e(SITE["text"][lang]["store_alt"])
+    link = f"https://apps.microsoft.com/detail/{store['id']}?referrer=appbadge&mode=direct"
+    return (
+        f'<a class="store-badge" href="{e(link)}">'
+        f'<img class="on-dark" src="/badges/microsoft-store-{code}-light.svg" width="200" height="55" alt="{alt}">'
+        f'<img class="on-light" src="/badges/microsoft-store-{code}-dark.svg" width="200" height="55" alt="{alt}">'
+        f'</a><p class="small">{e(store["note"][lang])}</p>'
+    )
+
+
 def privacy_link(lang: str, app: dict | None) -> str:
     if not app or "privacy" not in app["text"][lang]:
         return ""
@@ -229,6 +246,7 @@ def app_page(lang: str, app: dict) -> str:
   <div class="hero-visual">{visual}</div>
   <div class="hero-actions">
     <a class="download" href="{download}">{e(t['download'].format(**fmt))}</a>
+    {store_badge(app, lang)}
     <p class="small">{e(t['version'].format(**fmt))}</p>
     <p class="small"><a href="{repo}">{e(t['github'])}</a> · <a href="{repo}/releases">{e(t['all_releases'])}</a></p>
   </div>

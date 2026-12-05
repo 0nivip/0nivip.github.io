@@ -346,6 +346,13 @@
       "poster": "apps/forma/demo-poster.png",
       "width": 720,
       "height": 320
+    },
+    "store": {
+      "id": "9P2K8Q14STX6",
+      "note": {
+        "en": "The Microsoft Store version converts everything except Office files with their original layout.",
+        "ru": "Версия из Microsoft Store конвертирует всё, кроме файлов Office с исходной вёрсткой."
+      }
     }
   }
 ]
